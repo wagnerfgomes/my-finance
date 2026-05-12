@@ -1,25 +1,32 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
-  --foreground: #ffffff;
-  --background: #171717;
-  --spacing: 1px
+    --spacing: 1px;
 }
 
 @theme inline {
-  --color-bg: var(--background);
-  --color-fg: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+
+    --color-abyss-900: #0b0b0f;
+    --color-abyss-800: #1f1f22;
+    --color-abyss-700: #323234;
+    --color-abyss-600: #454548;
+    --color-abyss-500: #5a5a5c;
+    --color-abyss-400: #707071;
+    --color-abyss-300: #868687;
+    --color-abyss-200: #9d9d9e;
+    --color-abyss-100: #b5b5b6;
+    --color-abyss-50: #cdcdce;
 }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 @layer components {
-    .toolbar-btn{
-        @apply rounded-full
+    .toolbar-btn {
+        @apply rounded-full;
     }
 }

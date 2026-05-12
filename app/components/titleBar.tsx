@@ -4,11 +4,11 @@ import { Maximize2, Minimize2, Minus, X } from 'lucide-react';
 import { useState } from 'react';
 
 
-export default function ToolBar({title}:{title?: string}) {
+export default function TitleBar({title}:{title?: string}) {
     const [isMaximize, setIsMaximize] = useState<boolean>(false)
     const appWindow = getCurrentWindow();
     return (
-        <div className="w-full h-fit bg-bg flex flex-col">
+        <div className="w-full h-fit bg-abyss-800 flex flex-col">
             <div data-tauri-drag-region className="bg-white/5 h-3"></div>
             <div className="flex justify-between p-8">
                 <h1 className='text-white/50 text-xs'>{title}teste</h1>
