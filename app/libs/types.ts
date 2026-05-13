@@ -1,4 +1,4 @@
-import { LucideIcon } from "lucide-react";
+import { LucideIcon } from 'lucide-react';
 
 export interface StatusStyle {
     border: string;
@@ -48,4 +48,12 @@ export const STATUSSTYLE: Record<Status, StatusStyle> = {
         bgSubtle: 'bg-abyss-400/10',
         text: 'text-abyss-400',
     },
+};
+
+export interface DashboardLineChartData {
+    id: number;
+    date: string;
+    entrada: number;
+    gastos: number;
+    poupado: number;
 };

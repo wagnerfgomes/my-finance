@@ -14,7 +14,7 @@ export default function WrapperStats({ stats }: WrapperStats) {
                 return (
                     <div
                         key={id}
-                        className={`${border} border-2 rounded-2xl p-20 ${bg} flex flex-col gap-16 flex-1`}>
+                        className={`${border} border-1 rounded-2xl p-20 ${bg} flex flex-col gap-16 flex-1`}>
                         <div className="flex items-center justify-between ">
                             <Icon className={`${text}`} size={40} />
                             <p className={`text-4xl font-semibold ${text}`}>
