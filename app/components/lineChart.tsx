@@ -23,7 +23,7 @@ export default function LineChartDashboard({
     onIntervalChange,
 }: LineChartProps) {
     return (
-        <div className="border-abyss-600 border rounded-2xl w-full h-400 p-32 gap-16 flex flex-col">
+        <div className="card w-full h-400 gap-16 flex flex-col">
             <div className="flex justify-between">
                 <h3 className="titlecard">
                     Gráfico de movimentação financeira

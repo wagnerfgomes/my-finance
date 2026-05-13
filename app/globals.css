@@ -28,6 +28,11 @@ body {
 
 @layer components {
     .titlecard{
-        @apply text-2xl text-abyss-400 font-medium
+        @apply text-2xl text-indigo-500/65 font-medium
+    }
+
+    .card{
+        @apply border border-abyss-900 rounded-2xl p-32;
+        box-shadow: var(--color-abyss-700) 0px 0px 5px 0px, var(--color-abyss-700)  0px 0px 1px 0px;
     }
 }

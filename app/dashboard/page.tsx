@@ -2,7 +2,7 @@
 import { BanknoteArrowDown, BanknoteArrowUp, Wallet } from 'lucide-react';
 import Header from '../components/header';
 import WrapperStats from '../components/wrapperStats';
-import { DashboardLineChartData, DashboardStats } from '../libs/types';
+import { DashboardLineChartData, DashboardStats, TransactionHistoryData } from '../libs/types';
 import { Separator } from '@radix-ui/themes';
 import LineChartDasboard from '../components/lineChart';
 import TransactionHistory from '../components/transactionHistory';
@@ -84,6 +84,80 @@ const dataChart: DashboardLineChartData[] = [
     }
 ]
 
+const data: TransactionHistoryData[] = [
+    {
+        id: 1,
+        date: '2024-01-15',
+        amount: 1500,
+        type: 'entrada',
+        style: 'success',
+    },
+    {
+        id: 2,
+        date: '2024-01-16',
+        amount: 280,
+        type: 'saida',
+        style: 'error',
+    },
+    {
+        id: 3,
+        date: '2024-01-17',
+        amount: 500,
+        type: 'poupado',
+        style: 'warning',
+    },
+    {
+        id: 4,
+        date: '2024-01-18',
+        amount: 2000,
+        type: 'entrada',
+        style: 'success',
+    },
+    {
+        id: 5,
+        date: '2024-01-19',
+        amount: 120,
+        type: 'saida',
+        style: 'error',
+    },
+    {
+        id: 6,
+        date: '2024-01-20',
+        amount: 750,
+        type: 'poupado',
+        style: 'warning',
+    },
+    {
+        id: 7,
+        date: '2024-01-21',
+        amount: 1200,
+        type: 'entrada',
+        style: 'success',
+    },
+    {
+        id: 8,
+        date: '2024-01-22',
+        amount: 450,
+        type: 'saida',
+        style: 'error',
+    },
+    {
+        id: 9,
+        date: '2024-01-22',
+        amount: 450,
+        type: 'saida',
+        style: 'error',
+    },
+    {
+        id: 10,
+        date: '2024-01-22',
+        amount: 450,
+        type: 'saida',
+        style: 'error',
+    },
+];
+
+
 export default function Dashboard() {
     return (
         <div className="flex flex-col flex-1 items-center justify-center bg-abyss-900 p-32 gap-32 text-abyss-50">
@@ -93,7 +167,7 @@ export default function Dashboard() {
                 <WrapperStats stats={stats} />
                 <LineChartDasboard data={dataChart}/>
                 <div className='flex items-center gap-32 w-full'>
-                    <TransactionHistory/>
+                    <TransactionHistory data={data}/>
                     <div className='border border-abyss-600 flex-1 h-300'></div>
                 </div>
             </main>

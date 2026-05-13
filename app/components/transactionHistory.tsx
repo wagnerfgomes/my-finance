@@ -1,107 +1,41 @@
-import { Button, ScrollArea, Select } from '@radix-ui/themes';
+import {
+    Button,
+    Dialog,
+    Flex,
+    ScrollArea,
+    Select,
+    Text,
+    TextField,
+} from '@radix-ui/themes';
 import currencyFormatter from '../utils/currencyFormatter';
-import { Status, STATUSSTYLE } from '../libs/types';
-import { Plus } from 'lucide-react';
+import { Status, STATUSSTYLE, TransactionHistoryData, Value } from '../libs/types';
+import { Edit, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 
-type Item = 500 | 250 | 125 | 75;
-type Value = '500' | '250' | '125' | '75';
 
-const valueItem: Record<Value, Item> = {
-    500: 500,
-    250: 250,
-    125: 125,
-    75: 75,
-};
+export interface TransactionHistoryProp {
+    data: TransactionHistoryData[];
+    onValueChange?: (value: Value) => void;
+}
 
-type TransactionHistoryData = {
-    id: number;
-    date: string;
-    amount: number;
-    type: 'entrada' | 'saida' | 'poupado';
-    style: Status
-};
+export default function TransactionHistory({
+    data,
+    onValueChange,
+}: TransactionHistoryProp) {
+    const [value, setValue] = useState<Value>("75")
+    
+    function onValueChangeLocal(value: Value){
+        setValue(value)
+        onValueChange?.(value)
+    }
 
-const data: TransactionHistoryData[] = [
-    {
-        id: 1,
-        date: '2024-01-15',
-        amount: 1500,
-        type: 'entrada',
-        style: 'success',
-    },
-    {
-        id: 2,
-        date: '2024-01-16',
-        amount: 280,
-        type: 'saida',
-        style: 'error',
-    },
-    {
-        id: 3,
-        date: '2024-01-17',
-        amount: 500,
-        type: 'poupado',
-        style: 'warning',
-    },
-    {
-        id: 4,
-        date: '2024-01-18',
-        amount: 2000,
-        type: 'entrada',
-        style: 'success',
-    },
-    {
-        id: 5,
-        date: '2024-01-19',
-        amount: 120,
-        type: 'saida',
-        style: 'error',
-    },
-    {
-        id: 6,
-        date: '2024-01-20',
-        amount: 750,
-        type: 'poupado',
-        style: 'warning',
-    },
-    {
-        id: 7,
-        date: '2024-01-21',
-        amount: 1200,
-        type: 'entrada',
-        style: 'success',
-    },
-    {
-        id: 8,
-        date: '2024-01-22',
-        amount: 450,
-        type: 'saida',
-        style: 'error',
-    },
-    {
-        id: 9,
-        date: '2024-01-22',
-        amount: 450,
-        type: 'saida',
-        style: 'error',
-    },
-    {
-        id: 10,
-        date: '2024-01-22',
-        amount: 450,
-        type: 'saida',
-        style: 'error',
-    },
-];
-
-export default function TransactionHistory() {
     return (
-        <div className="flex flex-col flex-1 border border-abyss-600 rounded-2xl p-32 gap-32">
-            <div className='flex justify-between'>
-                <h3 className='titlecard'>Transações</h3>
-                <Select.Root defaultValue="75">
+        <div className="flex flex-col flex-1 card gap-32">
+            <div className="flex justify-between">
+                <h3 className="titlecard">Transações</h3>
+                <Select.Root value={value}  onValueChange={onValueChangeLocal}>
                     <div>
-                        <Select.Trigger />
+                        <Select.Trigger variant="ghost" />
                     </div>
                     <Select.Content>
                         <Select.Group>
@@ -120,12 +54,13 @@ export default function TransactionHistory() {
                     height: 500,
                     position: 'relative',
                     border: '1px solid var(--color-abyss-600)',
-                    borderRadius:"16px",
+                    borderRadius: '16px',
                 }}>
                 <div className="w-full inline-flex justify-between  bg-abyss-900 p-8 absolute font-semibold border-b border-abyss-600 z-10">
                     <p className="flex-1 w-ful text-center">Data</p>
                     <p className="flex-1 w-ful text-center">Valor</p>
                     <p className="flex-1 w-ful text-center">Transação</p>
+                    <p className="flex-1 w-ful text-center">Ações</p>
                 </div>
                 <ul className="flex flex-col w-full mt-40 px-16 ">
                     {data.map(({ id, date, amount, type, style }) => {
@@ -147,13 +82,83 @@ export default function TransactionHistory() {
                                         {type}
                                     </p>
                                 </span>
+                                <span
+                                    className={`flex-1 inline-flex items-center justify-center gap-16`}>
+                                    <Button variant="ghost" title="Excluir">
+                                        <Trash2 size={20} />
+                                    </Button>
+                                    <Button variant="ghost" title="Editar">
+                                        <Edit size={20} />
+                                    </Button>
+                                </span>
                             </li>
                         );
                     })}
                 </ul>
             </ScrollArea>
-            <div className='inline-flex w-ful justify-end'>
-                <Button><Plus/>Nova Transação</Button>
+            <div className="inline-flex w-ful justify-end">
+                <Dialog.Root>
+                    <Dialog.Trigger>
+                        <Button>
+                            <Plus />
+                            Nova Transação
+                        </Button>
+                    </Dialog.Trigger>
+
+                    <Dialog.Content maxWidth="450px">
+                        <Dialog.Title>Realizar Nova transação</Dialog.Title>
+                        <Dialog.Description size="2" mb="4">
+                            Preencha os dados
+                        </Dialog.Description>
+
+                        <Flex direction="column" gap="3">
+                            <label>
+                                <Text as="div" size="2" mb="1" weight="bold">
+                                    Valor
+                                </Text>
+                                <TextField.Root
+                                    defaultValue="1000"
+                                    placeholder="Digite o Valor"
+                                />
+                            </label>
+                            <label>
+                                <Text as="div" size="2" mb="1" weight="bold">
+                                    Tipo de Transação
+                                </Text>
+                                <Select.Root defaultValue="entrada">
+                                    <Select.Trigger />
+                                    <Select.Content>
+                                        <Select.Group>
+                                            <Select.Label>
+                                                Tipo de Transação
+                                            </Select.Label>
+                                            <Select.Item value="entrada">
+                                                Entrada
+                                            </Select.Item>
+                                            <Select.Item value="saida">
+                                                Saída
+                                            </Select.Item>
+                                            <Select.Item value="poupado">
+                                                Poupado
+                                            </Select.Item>
+                                        </Select.Group>
+                                    </Select.Content>
+                                </Select.Root>
+                            </label>
+                        </Flex>
+
+                        <Flex gap="3" mt="4" justify="end">
+                            <Dialog.Close>
+                                <Button variant="soft" color="gray">
+                                    Cancelar
+                                </Button>
+                            </Dialog.Close>
+                            <Dialog.Close>
+                                <Button>salvar</Button>
+                            </Dialog.Close>
+                        </Flex>
+                    </Dialog.Content>
+                </Dialog.Root>
             </div>
         </div>
     );

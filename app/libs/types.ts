@@ -56,6 +56,24 @@ export interface DashboardLineChartData {
     entrada: number;
     gastos: number;
     poupado: number;
-};
+}
 
 export type Interval = 'day' | 'week' | 'month';
+
+export type Item = 500 | 250 | 125 | 75;
+export type Value = '500' | '250' | '125' | '75';
+
+export const valueItem: Record<Value, Item> = {
+    500: 500,
+    250: 250,
+    125: 125,
+    75: 75,
+};
+
+export type TransactionHistoryData = {
+    id: number;
+    date: string;
+    amount: number;
+    type: 'entrada' | 'saida' | 'poupado';
+    style: Status;
+};
