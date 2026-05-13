@@ -99,7 +99,7 @@ Permitir ao usuário encerrar a sessão sem fechar o app.
 
 ### DSH — Dashboard
 
-**DSH-001** 🔴 — Layout único sem navegação
+**DSH-001** 🔴 — Layout único sem navegação ✅
 Toda a aplicação acontece em uma única tela, sem rotas ou menus de navegação.
 *Fluxo:* layout em grid dividido em zonas (header, cards de resumo, gráfico, inputs rápidos, listas, wishlist); cada zona é independente e atualizada conforme o usuário interage.
 

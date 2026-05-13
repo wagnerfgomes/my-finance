@@ -57,3 +57,5 @@ export interface DashboardLineChartData {
     gastos: number;
     poupado: number;
 };
+
+export type Interval = 'day' | 'week' | 'month';

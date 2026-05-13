@@ -1,3 +1,4 @@
+'use client'
 import { BanknoteArrowDown, BanknoteArrowUp, Wallet } from 'lucide-react';
 import Header from '../components/header';
 import WrapperStats from '../components/wrapperStats';

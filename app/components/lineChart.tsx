@@ -10,44 +10,25 @@ import {
     YAxis,
 } from 'recharts';
 import currencyFormatter from '../utils/currencyFormatter';
-import { Select } from '@radix-ui/themes';
-import { useState } from 'react';
-import { DashboardLineChartData } from '../libs/types';
+import { DashboardLineChartData, Interval } from '../libs/types';
+import SelectInterval from './selectInterval';
 
 interface LineChartProps {
     data: DashboardLineChartData[];
     onIntervalChange?: (value: Interval) => void;
 }
 
-type Interval = 'day' | 'week' | 'month';
-
 export default function LineChartDashboard({
     data,
     onIntervalChange,
 }: LineChartProps) {
-    const [interval, setInterval] = useState<Interval>('month');
     return (
         <div className="border-abyss-600 border rounded-2xl w-full h-400 p-32 gap-16 flex flex-col">
             <div className="flex justify-between">
                 <h3 className="text-2xl text-abyss-400 font-medium">
                     Gráfico de movimentação financeira
                 </h3>
-                <Select.Root
-                    value={interval}
-                    onValueChange={(value: Interval) => {
-                        setInterval(value);
-                        onIntervalChange?.(value);
-                    }}>
-                    <Select.Trigger variant="ghost" />
-                    <Select.Content>
-                        <Select.Group>
-                            <Select.Label>Intervalo</Select.Label>
-                            <Select.Item value="day">Dia</Select.Item>
-                            <Select.Item value="week">Semana</Select.Item>
-                            <Select.Item value="month">Mês</Select.Item>
-                        </Select.Group>
-                    </Select.Content>
-                </Select.Root>
+               <SelectInterval onIntervalChange={onIntervalChange}/>
             </div>
 
             <ResponsiveContainer width="100%" height="100%">
