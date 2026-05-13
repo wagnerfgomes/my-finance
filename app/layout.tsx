@@ -1,9 +1,12 @@
-'use client'
+'use client';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import dynamic from 'next/dynamic';
+import { Theme } from '@radix-ui/themes';
 
-const TitleBar = dynamic(() => import('@/app/components/titleBar'), { ssr: false });
+const TitleBar = dynamic(() => import('@/app/components/titleBar'), {
+    ssr: false,
+});
 
 const geistSans = Geist({
     variable: '--font-geist-sans',
@@ -14,7 +17,6 @@ const geistMono = Geist_Mono({
     variable: '--font-geist-mono',
     subsets: ['latin'],
 });
-
 
 export default function RootLayout({
     children,
@@ -27,7 +29,12 @@ export default function RootLayout({
             className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col bg-abyss-900">
                 {/* <TitleBar/> */}
-                {children}
+                <Theme
+                    className="min-h-full flex flex-col flex-1"
+                    appearance="dark"
+                    accentColor="indigo">
+                    {children}
+                </Theme>
             </body>
         </html>
     );

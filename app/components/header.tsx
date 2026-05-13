@@ -3,11 +3,10 @@ import { ChartNoAxesCombined } from "lucide-react";
 export default function Header(){
     return (
         <header className="w-full">
-            <h2 className="text-3xl flex items-center gap-16">
+            <h2 className="text-4xl text-abyss-200 flex items-center gap-16">
                 Dashboard
-                <ChartNoAxesCombined size={28} />
+                <ChartNoAxesCombined size={40} />
             </h2>
         </header>
-        
     );
 }
