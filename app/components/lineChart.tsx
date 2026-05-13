@@ -25,7 +25,7 @@ export default function LineChartDashboard({
     return (
         <div className="border-abyss-600 border rounded-2xl w-full h-400 p-32 gap-16 flex flex-col">
             <div className="flex justify-between">
-                <h3 className="text-2xl text-abyss-400 font-medium">
+                <h3 className="titlecard">
                     Gráfico de movimentação financeira
                 </h3>
                <SelectInterval onIntervalChange={onIntervalChange}/>

@@ -11,7 +11,7 @@ export default function WrapperStats({ stats }: WrapperStats) {
     return (
         <div className="flex flex-col gap-16 w-full">
             <div className='flex justify-between items-center'>
-                <h3 className="text-2xl text-abyss-400 font-medium">
+                <h3 className="titlecard">
                     Resumo de Totais
                 </h3>
                 <SelectInterval />

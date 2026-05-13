@@ -27,7 +27,7 @@ body {
 }
 
 @layer components {
-    .toolbar-btn {
-        @apply rounded-full;
+    .titlecard{
+        @apply text-2xl text-abyss-400 font-medium
     }
 }

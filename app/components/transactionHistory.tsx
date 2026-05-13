@@ -1,7 +1,6 @@
 import { Button, ScrollArea, Select } from '@radix-ui/themes';
 import currencyFormatter from '../utils/currencyFormatter';
 import { Status, STATUSSTYLE } from '../libs/types';
-import test from 'node:test';
 import { Plus } from 'lucide-react';
 
 type Item = 500 | 250 | 125 | 75;

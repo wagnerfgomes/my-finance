@@ -5,6 +5,7 @@ import WrapperStats from '../components/wrapperStats';
 import { DashboardLineChartData, DashboardStats } from '../libs/types';
 import { Separator } from '@radix-ui/themes';
 import LineChartDasboard from '../components/lineChart';
+import TransactionHistory from '../components/transactionHistory';
 
 const stats: DashboardStats[] = [
     {
@@ -91,6 +92,10 @@ export default function Dashboard() {
             <main className="border-abyss-600 flex flex-1 w-full flex-col items-center gap-32 sm:items-start rounded-2xl ">
                 <WrapperStats stats={stats} />
                 <LineChartDasboard data={dataChart}/>
+                <div className='flex items-center gap-32 w-full'>
+                    <TransactionHistory/>
+                    <div className='border border-abyss-600 flex-1 h-300'></div>
+                </div>
             </main>
         </div>
     );
