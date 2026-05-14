@@ -30,12 +30,13 @@ export default function TransactionHistory({
     }
 
     return (
-        <div className="flex flex-col flex-1 card gap-32">
+        <div className="flex flex-col flex-1 card gap-32 h-full">
             <div className="flex justify-between">
                 <h3 className="titlecard">Transações</h3>
                 <Select.Root value={value}  onValueChange={onValueChangeLocal}>
-                    <div>
-                        <Select.Trigger variant="ghost" />
+                    <div className='flex items-center gap-12'>
+                    <p className='text-abyss-400'>Quantidades de Itens:</p>
+                        <Select.Trigger variant="soft" color='gray'/>
                     </div>
                     <Select.Content>
                         <Select.Group>
@@ -51,7 +52,7 @@ export default function TransactionHistory({
             <ScrollArea
                 scrollbars="vertical"
                 style={{
-                    height: 500,
+                    height: "100%",
                     position: 'relative',
                     border: '1px solid var(--color-abyss-600)',
                     borderRadius: '16px',

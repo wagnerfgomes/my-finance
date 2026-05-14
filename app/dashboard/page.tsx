@@ -2,10 +2,11 @@
 import { BanknoteArrowDown, BanknoteArrowUp, Wallet } from 'lucide-react';
 import Header from '../components/header';
 import WrapperStats from '../components/wrapperStats';
-import { DashboardLineChartData, DashboardStats, TransactionHistoryData } from '../libs/types';
+import { DashboardLineChartData, DashboardStats, TransactionHistoryData, WishListItem } from '../libs/types';
 import { Separator } from '@radix-ui/themes';
 import LineChartDasboard from '../components/lineChart';
 import TransactionHistory from '../components/transactionHistory';
+import WishList from '../components/wichlist';
 
 const stats: DashboardStats[] = [
     {
@@ -157,6 +158,55 @@ const data: TransactionHistoryData[] = [
     },
 ];
 
+const list: WishListItem[] = [
+    {
+        id: 1,
+        name: 'MacBook Pro M3',
+        cost: 15000,
+        isChecked: false,
+        priority: 'alta',
+        targetDate: '2025-06-01',
+    },
+    {
+        id: 2,
+        name: 'Teclado Mecânico Keychron',
+        cost: 800,
+        isChecked: false,
+        priority: 'média',
+        targetDate: '2025-04-15',
+    },
+    {
+        id: 3,
+        name: 'Monitor LG 27"',
+        cost: 2500,
+        isChecked: true,
+        priority: 'alta',
+    },
+    {
+        id: 4,
+        name: 'Cadeira Gamer',
+        cost: 1800,
+        isChecked: false,
+        priority: 'baixa',
+        targetDate: '2025-08-01',
+    },
+    {
+        id: 5,
+        name: 'Headset Sony WH-1000XM5',
+        cost: 1200,
+        isChecked: true,
+        priority: 'média',
+    },
+    {
+        id: 6,
+        name: 'iPad Pro',
+        cost: 9000,
+        isChecked: false,
+        priority: 'baixa',
+        targetDate: '2025-12-01',
+    },
+];
+
 
 export default function Dashboard() {
     return (
@@ -166,9 +216,9 @@ export default function Dashboard() {
             <main className="border-abyss-600 flex flex-1 w-full flex-col items-center gap-32 sm:items-start rounded-2xl ">
                 <WrapperStats stats={stats} />
                 <LineChartDasboard data={dataChart}/>
-                <div className='flex items-center gap-32 w-full'>
+                <div className='flex h-900 gap-32 w-full'>
                     <TransactionHistory data={data}/>
-                    <div className='border border-abyss-600 flex-1 h-300'></div>
+                    <WishList list={list} />
                 </div>
             </main>
         </div>

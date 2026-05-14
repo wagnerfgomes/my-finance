@@ -77,3 +77,13 @@ export type TransactionHistoryData = {
     type: 'entrada' | 'saida' | 'poupado';
     style: Status;
 };
+
+export type WishListItem = {
+    id: number;
+    name: string;
+    cost: number;
+    isChecked: boolean;
+    priority?: 'baixa' | 'média' | 'alta';
+    targetDate?: string;
+};
+

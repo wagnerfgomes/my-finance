@@ -15,7 +15,10 @@ export default function SelectInterval({ onIntervalChange }: SelectInterval) {
                 setInterval(value);
                 onIntervalChange?.(value);
             }}>
-            <Select.Trigger variant="ghost" />
+            <div className='flex items-center gap-12 text-abyss-400'>
+                <p>Selecione o intervalo:</p>
+                <Select.Trigger variant="soft" color='gray' />
+            </div>
             <Select.Content>
                 <Select.Group>
                     <Select.Label>Intervalo</Select.Label>
