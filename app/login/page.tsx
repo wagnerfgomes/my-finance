@@ -1,12 +1,34 @@
 'use client';
 import { Button, Separator } from '@radix-ui/themes';
 import { Eye, EyeClosed } from 'lucide-react';
-import { useState } from 'react';
+import { SubmitEvent, useState } from 'react';
+import z from 'zod';
+import { $ZodIssue } from 'zod/v4/core';
+
+const LoginParse = z.object({
+    login: z.string().min(5, 'O login deve conter no mínimo 5 caracteres'),
+    password: z.string().min(6, 'A senha deve conter no mínimo 6 caracteres'),
+});
 
 export default function Login() {
     const [isVisible, setIsVisible] = useState<boolean>(false);
+    const [formError, setFormError] = useState<$ZodIssue[] | null>(null);
 
-    const inputStyles ='border border-abyss-600 rounded-lg placeholder:text-sm px-12 py-6 focus-visible:border-abyss-300 outline-none hover:border-abyss-300 w-full';
+    function formHandler(e: SubmitEvent<HTMLFormElement>) {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.currentTarget));
+
+        const parseData = LoginParse.safeParse(data);
+
+        if (!parseData.success) {
+            setFormError(parseData.error.issues);
+        } else {
+            setFormError(null);
+        }
+    }
+
+    const inputStyles =
+        'border border-abyss-600 rounded-lg placeholder:text-sm px-12 py-6 focus-visible:border-abyss-300 outline-none hover:border-abyss-300 w-full';
     return (
         <section className="w-full h-dvh flex flex-col justify-center items-center">
             <div className="card flex flex-col justify-center items-center gap-32">
@@ -19,9 +41,9 @@ export default function Login() {
                 <Separator size={'4'} />
                 <form
                     className="w-300! flex flex-col gap-16 text-sm "
-                    action="">
+                    onSubmit={formHandler}>
                     <div className="flex flex-col gap-6">
-                        <label htmlFor="login">Login</label>
+                        <label htmlFor="login">Loginㅤ</label>
                         <input
                             className={inputStyles}
                             type="text"
@@ -29,6 +51,15 @@ export default function Login() {
                             id="login"
                             placeholder="Digite seu Login"
                         />
+                        <p className="text-red-500 ">
+                            {formError
+                                ? `${
+                                      formError.find(item => {
+                                          return item.path[0] === 'login';
+                                      })?.message
+                                  }ㅤ`
+                                : 'ㅤ'}
+                        </p>
                     </div>
                     <Separator size="4" />
                     <div className="flex flex-col gap-6">
@@ -59,6 +90,15 @@ export default function Login() {
                                 )}
                             </Button>
                         </div>
+                        <p className="text-red-500">
+                            {formError
+                                ? `${
+                                      formError.find(item => {
+                                          return item.path[0] === 'password';
+                                      })?.message
+                                  }ㅤ`
+                                : 'ㅤ'}
+                        </p>
                     </div>
                     <Button>Fazer Login</Button>
                 </form>
