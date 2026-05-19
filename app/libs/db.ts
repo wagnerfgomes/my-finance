@@ -8,6 +8,3 @@ export async function getDb(): Promise<Database> {
     database = await Database.load('sqlite:db.db');
     return database;
 }
-
-const db = await getDb()
-export default db
