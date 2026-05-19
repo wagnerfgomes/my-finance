@@ -4,17 +4,25 @@ import { Eye, EyeClosed } from 'lucide-react';
 import { SubmitEvent, useState } from 'react';
 import z from 'zod';
 import { $ZodIssue } from 'zod/v4/core';
+import userService from '../service/userService';
+import { toast } from 'sonner';
+import { useRouter } from 'next/navigation';
+import useAuth from '../contexts/AuthContext';
 
-const LoginParse = z.object({
+export const LoginParse = z.object({
     login: z.string().min(5, 'O login deve conter no mínimo 5 caracteres'),
     password: z.string().min(6, 'A senha deve conter no mínimo 6 caracteres'),
 });
 
+export type Login = z.infer<typeof LoginParse>;
+
 export default function Login() {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [formError, setFormError] = useState<$ZodIssue[] | null>(null);
+    const { setLogin } = useAuth();
+    const router = useRouter()
 
-    function formHandler(e: SubmitEvent<HTMLFormElement>) {
+    async function formHandler(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
         const data = Object.fromEntries(new FormData(e.currentTarget));
 
@@ -22,8 +30,32 @@ export default function Login() {
 
         if (!parseData.success) {
             setFormError(parseData.error.issues);
-        } else {
-            setFormError(null);
+            return;
+        }
+
+        setFormError(null);
+        const credentials: Login = parseData.data;
+
+        try {
+            const result = await userService.login(
+                credentials.login,
+                credentials.password,
+            );
+
+            if (!result) {
+                toast.error(`O usuário ${credentials.login} não existe`);
+                return;
+            }
+            const user = {
+                name: result.name,
+                id: result.id,
+            };
+            setLogin(user);
+            toast.success('login realizado!!')
+            router.replace("/dashboard")
+
+        } catch (error) {
+            console.error(error);
         }
     }
 

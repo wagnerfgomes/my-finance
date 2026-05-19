@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import dynamic from 'next/dynamic';
 import { Theme } from '@radix-ui/themes';
+import { Toaster } from 'sonner';
+import { AuthContextProvider } from './contexts/AuthContext';
+
 
 const TitleBar = dynamic(() => import('@/app/components/titleBar'), {
     ssr: false,
@@ -28,12 +31,13 @@ export default function RootLayout({
             lang="pt-br"
             className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col bg-abyss-900">
-                {/* <TitleBar/> */}
+                <TitleBar />
                 <Theme
                     className="min-h-full flex flex-col flex-1"
                     appearance="dark"
                     accentColor="indigo">
-                    {children}
+                    <Toaster />
+                    <AuthContextProvider>{children}</AuthContextProvider>
                 </Theme>
             </body>
         </html>
