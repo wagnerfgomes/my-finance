@@ -17,7 +17,8 @@
         "height": 576,
         "resizable": true,
         "fullscreen": false,
-        "decorations": true
+        "decorations": false,
+        "maximized": true
       }
     ],
     "security": {

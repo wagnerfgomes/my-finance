@@ -28,7 +28,7 @@ export default function LineChartDashboard({
                 <h3 className="titlecard">
                     Gráfico de movimentação financeira
                 </h3>
-               <SelectInterval onIntervalChange={onIntervalChange}/>
+                {onIntervalChange && <SelectInterval onIntervalChange={onIntervalChange} />}
             </div>
 
             <ResponsiveContainer width="100%" height="100%">

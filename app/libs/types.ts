@@ -83,7 +83,6 @@ export type WishListItem = {
     name: string;
     cost: number;
     isChecked: boolean;
-    priority?: 'baixa' | 'média' | 'alta';
+    priority?: 'baixa' | 'media' | 'alta';
     targetDate?: string;
 };
-
