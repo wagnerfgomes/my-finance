@@ -1,17 +1,17 @@
 import { getDb } from '../libs/db';
 import { DashboardLineChartData, TransactionHistoryData, WishListItem } from '../libs/types';
 
-type TransactionSummary = {
+export type TransactionSummary = {
     total_entrada: number;
     total_saida: number;
     total_poupado: number;
 };
 
-type ItemsInterestRow = {
+export type ItemsInterestRow = {
     id: number;
     name: string;
     cost: number;
-    is_checked: number; // 0 | 1
+    is_checked: number;
     priority: 'alta' | 'media' | 'baixa';
     target_date: string | null;
 };
