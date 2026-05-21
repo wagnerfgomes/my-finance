@@ -19,39 +19,92 @@ App desktop de controle financeiro feito com Next.js (App Router) e Tauri. Este 
 - Radix UI + Tailwind CSS
 - Recharts para graficos
 
-## Estrutura do Projeto
+## Requisitos do Sistema
 
-- app/ - rotas do Next.js, componentes, contexto e servicos
-- app/repository/ - camada de acesso SQL
-- app/service/ - validacao e orquestracao
-- app/libs/ - types e helpers compartilhados
-- src-tauri/ - configuracao do Tauri, entrada Rust e migrations
+- Node.js 20+
+- pnpm
+- Rust (rustup)
+- Cargo
+- Dependencias nativas do Tauri conforme sua distro
 
-## Desenvolvimento Local
+Para Linux, veja as dependencias abaixo e a doc oficial do Tauri:
+https://tauri.app/v1/guides/getting-started/prerequisites#linux
 
-Instale as dependencias:
+### Linux (Debian/Ubuntu)
+
+```bash
+sudo apt update && sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libssl-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev
+```
+
+## Instalacao e desenvolvimento local
+
+### 1) Instalar dependencias
 
 ```bash
 pnpm install
 ```
 
-Rode apenas o web UI:
+### 2) Rodar apenas o web UI
 
 ```bash
 pnpm dev
 ```
 
-Rode o app desktop (Tauri):
+### 3) Rodar o app desktop (Tauri)
 
 ```bash
 pnpm tauri dev
 ```
 
-Build do app desktop:
+## Build desktop
 
 ```bash
 pnpm tauri build
 ```
+
+## Distribuicao no Linux (Ubuntu/Debian e Arch Linux)
+
+Em distros bleeding-edge, AppImage costuma dar conflito com GTK/Wayland. A recomendacao aqui e gerar o pacote .deb nativo e, no Arch, converter para pacote do sistema.
+
+### 1) Gerar o .deb
+
+```bash
+pnpm tauri build --bundles deb
+```
+
+O pacote gerado fica em (use a versao definida em src-tauri/tauri.conf.json):
+`src-tauri/target/release/bundle/deb/my-finance_<versao>_amd64.deb`
+
+### 2) Instalar o aplicativo
+
+#### Ubuntu / Debian / Mint
+
+```bash
+sudo apt install ./src-tauri/target/release/bundle/deb/my-finance_<versao>_amd64.deb
+```
+
+#### Arch Linux / Manjaro (via debtap)
+
+```bash
+yay -S debtap
+sudo debtap -u
+cd src-tauri/target/release/bundle/deb/
+debtap my-finance_<versao>_amd64.deb
+sudo pacman -U --assume-installed gtk my-finance-<versao>-1-x86_64.pkg.tar.zst
+```
+
+Ao rodar o debtap, voce pode aceitar os valores padrao apertando Enter.
+
+### Problemas comuns no Linux
+
+- Erro ao abrir AppImage (GTK/Wayland): prefira o fluxo .deb acima.
+- Falta de WebKitGTK: revise as dependencias do Tauri para sua distro.
+- Arch com Wayland: use o pacote convertido via debtap para evitar incompatibilidades.
+
+## Windows e macOS
+
+Para instrucoes de empacotamento e distribuicao, siga a documentacao oficial do Tauri:
+https://tauri.app/v1/guides/building/
 
 ## Banco de Dados
 
@@ -62,7 +115,7 @@ O app usa SQLite com migrations em src-tauri/migrations.
 
 Por padrao, o runtime do Tauri aplica apenas a migration 0001 no entrypoint Rust. Se quiser o seed do admin, adicione a migration 002 em [src-tauri/src/lib.rs](src-tauri/src/lib.rs).
 
-## Credenciais (quando o seed admin estiver habilitado)
+## Credenciais
 
 - login: admin
 - password: 123456
