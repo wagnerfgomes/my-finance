@@ -9,7 +9,9 @@ import currencyFormatter from '../utils/currencyFormatter';
 export interface WishListProps {
     list: WishListItem[];
     onToggleCheckedItem?: (id: number, change: boolean) => void;
-    onAddTransaction?: (transaction: Omit<TransactionHistoryData, 'id'>) => void;
+    onAddTransaction?: (
+        transaction: Omit<TransactionHistoryData, 'id'>,
+    ) => void;
     onDeleteItem?: (id: number) => void;
     onEditItem?: (item: WishListItem) => void;
     onAddItem?: (item: Omit<WishListItem, 'id'>) => void;
@@ -17,7 +19,7 @@ export interface WishListProps {
 
 const priorityStyle: Record<NonNullable<WishListItem['priority']>, string> = {
     baixa: 'text-abyss-400 border-abyss-600',
-    média: 'text-amber-500 border-amber-700',
+    media: 'text-amber-500 border-amber-700',
     alta: 'text-red-500 border-red-700',
 };
 
@@ -111,7 +113,7 @@ export default function WishList({
     }
 
     return (
-        <div className='card flex-1 flex flex-col gap-24'>
+        <div className="card flex-1 flex flex-col gap-24">
             {/* Header */}
             <div className="flex items-center justify-between">
                 <h2 className="titlecard">Wish List</h2>
@@ -122,19 +124,20 @@ export default function WishList({
                         if (!open) setForm(emptyForm);
                     }}>
                     <Dialog.Trigger>
-                        <Button >
+                        <Button>
                             <Plus size={24} />
                             Adicionar item
                         </Button>
                     </Dialog.Trigger>
 
-                    <Dialog.Content className="bg-abyss-900! !border !border-abyss-700 rounded-2xl !p-32 flex flex-col gap-24 max-w-[440px] w-full">
+                    <Dialog.Content className="bg-abyss-900! border! border-abyss-700! rounded-2xl p-32! flex flex-col gap-24 max-w-110 w-full">
                         <div className="flex flex-col gap-4">
-                            <Dialog.Title className="!text-xl !text-abyss-50 !font-medium !m-0">
+                            <Dialog.Title className="text-xl! text-abyss-50! font-medium! m-0!">
                                 Novo item
                             </Dialog.Title>
-                            <Dialog.Description className="!text-abyss-400 !text-sm !m-0">
-                                Preencha os dados do item que deseja adicionar à lista.
+                            <Dialog.Description className="text-abyss-400! text-sm! m-0!">
+                                Preencha os dados do item que deseja adicionar à
+                                lista.
                             </Dialog.Description>
                         </div>
 
@@ -147,13 +150,19 @@ export default function WishList({
                                     className={inputClass}
                                     placeholder="ex: MacBook Pro M3"
                                     value={form.name}
-                                    onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                                    onChange={e =>
+                                        setForm(f => ({
+                                            ...f,
+                                            name: e.target.value,
+                                        }))
+                                    }
                                 />
                             </div>
 
                             <div className="flex flex-col gap-6">
                                 <label className="text-abyss-300 text-xs font-medium uppercase tracking-wide">
-                                    Custo (R$) <span className="text-red-500">*</span>
+                                    Custo (R$){' '}
+                                    <span className="text-red-500">*</span>
                                 </label>
                                 <input
                                     className={inputClass}
@@ -162,7 +171,12 @@ export default function WishList({
                                     step="0.01"
                                     placeholder="0,00"
                                     value={form.cost}
-                                    onChange={e => setForm(f => ({ ...f, cost: e.target.value }))}
+                                    onChange={e =>
+                                        setForm(f => ({
+                                            ...f,
+                                            cost: e.target.value,
+                                        }))
+                                    }
                                 />
                             </div>
 
@@ -177,12 +191,16 @@ export default function WishList({
                                         onChange={e =>
                                             setForm(f => ({
                                                 ...f,
-                                                priority: e.target.value as WishListItem['priority'] | '',
+                                                priority: e.target.value as
+                                                    | WishListItem['priority']
+                                                    | '',
                                             }))
                                         }>
-                                        <option value="">— sem prioridade</option>
+                                        <option value="">
+                                            — sem prioridade
+                                        </option>
                                         <option value="baixa">Baixa</option>
-                                        <option value="média">Média</option>
+                                        <option value="media">Média</option>
                                         <option value="alta">Alta</option>
                                     </select>
                                 </div>
@@ -195,7 +213,12 @@ export default function WishList({
                                         className={inputClass}
                                         type="date"
                                         value={form.targetDate}
-                                        onChange={e => setForm(f => ({ ...f, targetDate: e.target.value }))}
+                                        onChange={e =>
+                                            setForm(f => ({
+                                                ...f,
+                                                targetDate: e.target.value,
+                                            }))
+                                        }
                                     />
                                 </div>
                             </div>
@@ -218,9 +241,8 @@ export default function WishList({
                 </Dialog.Root>
             </div>
 
-            {/* Lists */}
             <div className="flex flex-1 flex-col gap-32">
-                {/* A comprar */}
+
                 <section className="flex flex-col gap-12">
                     <h2 className="text-lg text-abyss-300 font-medium">
                         A comprar ({toBuy.length})
@@ -231,7 +253,7 @@ export default function WishList({
                             height: 200,
                             border: '1px solid var(--color-abyss-700)',
                             borderRadius: '12px',
-                            flex:1
+                            flex: 1,
                         }}>
                         <ul className="flex flex-col gap-8 p-8">
                             {toBuy.map(item => (
@@ -252,7 +274,6 @@ export default function WishList({
                     </ScrollArea>
                 </section>
 
-                {/* Comprado */}
                 <section className="flex flex-col gap-12 flex-1">
                     <h2 className="text-lg text-abyss-300 font-medium">
                         Comprado ({bought.length})
@@ -260,10 +281,9 @@ export default function WishList({
                     <ScrollArea
                         scrollbars="vertical"
                         style={{
-                            height: "100%",
+                            height: '100%',
                             border: '1px solid var(--color-abyss-700)',
                             borderRadius: '12px',
-                           
                         }}>
                         <ul className="flex flex-col gap-8 p-8">
                             {bought.map(item => (
@@ -285,20 +305,23 @@ export default function WishList({
                 </section>
             </div>
 
-            {/* Edit dialog */}
+
             <Dialog.Root
                 open={!!editItem}
                 onOpenChange={open => {
                     if (!open) setEditItem(null);
                 }}>
-                <Dialog.Content className="!bg-abyss-900 !border !border-abyss-700 rounded-2xl !p-32 flex flex-col gap-24 max-w-[440px] w-full">
+                <Dialog.Content className="bg-abyss-900! border! border-abyss-700! rounded-2xl p-32! flex flex-col gap-24 max-w-110 w-full">
                     <div className="flex flex-col gap-4">
-                        <Dialog.Title className="!text-xl !text-abyss-50 !font-medium !m-0">
+                        <Dialog.Title className="text-xl! text-abyss-50! font-medium! m-0!">
                             Editar item
                         </Dialog.Title>
-                        <Dialog.Description className="!text-abyss-400 !text-sm !m-0">
+                        <Dialog.Description className="text-abyss-400! text-sm! m-0!">
                             Altere os dados de{' '}
-                            <span className="text-abyss-50 font-medium">{editItem?.name}</span>.
+                            <span className="text-abyss-50 font-medium">
+                                {editItem?.name}
+                            </span>
+                            .
                         </Dialog.Description>
                     </div>
 
@@ -311,13 +334,19 @@ export default function WishList({
                                 className={inputClass}
                                 placeholder="ex: MacBook Pro M3"
                                 value={editForm.name}
-                                onChange={e => setEditForm(f => ({ ...f, name: e.target.value }))}
+                                onChange={e =>
+                                    setEditForm(f => ({
+                                        ...f,
+                                        name: e.target.value,
+                                    }))
+                                }
                             />
                         </div>
 
                         <div className="flex flex-col gap-6">
                             <label className="text-abyss-300 text-xs font-medium uppercase tracking-wide">
-                                Custo (R$) <span className="text-red-500">*</span>
+                                Custo (R$){' '}
+                                <span className="text-red-500">*</span>
                             </label>
                             <input
                                 className={inputClass}
@@ -326,7 +355,12 @@ export default function WishList({
                                 step="0.01"
                                 placeholder="0,00"
                                 value={editForm.cost}
-                                onChange={e => setEditForm(f => ({ ...f, cost: e.target.value }))}
+                                onChange={e =>
+                                    setEditForm(f => ({
+                                        ...f,
+                                        cost: e.target.value,
+                                    }))
+                                }
                             />
                         </div>
 
@@ -341,12 +375,14 @@ export default function WishList({
                                     onChange={e =>
                                         setEditForm(f => ({
                                             ...f,
-                                            priority: e.target.value as WishListItem['priority'] | '',
+                                            priority: e.target.value as
+                                                | WishListItem['priority']
+                                                | '',
                                         }))
                                     }>
                                     <option value="">— sem prioridade</option>
                                     <option value="baixa">Baixa</option>
-                                    <option value="média">Média</option>
+                                    <option value="media">Média</option>
                                     <option value="alta">Alta</option>
                                 </select>
                             </div>
@@ -359,7 +395,12 @@ export default function WishList({
                                     className={inputClass}
                                     type="date"
                                     value={editForm.targetDate}
-                                    onChange={e => setEditForm(f => ({ ...f, targetDate: e.target.value }))}
+                                    onChange={e =>
+                                        setEditForm(f => ({
+                                            ...f,
+                                            targetDate: e.target.value,
+                                        }))
+                                    }
                                 />
                             </div>
                         </div>
@@ -387,12 +428,12 @@ export default function WishList({
                 onOpenChange={open => {
                     if (!open) setModalItem(null);
                 }}>
-                <Dialog.Content className="!bg-abyss-900 !border !border-abyss-700 rounded-2xl !p-32 flex flex-col gap-12 max-w-[400px] w-full">
+                <Dialog.Content className="bg-abyss-900! border! border-abyss-700! rounded-2xl p-32! flex flex-col gap-12 max-w-100 w-full">
                     <div className="flex flex-col gap-4">
-                        <Dialog.Title className="!text-xl !text-abyss-50 !font-medium !m-0">
+                        <Dialog.Title className="text-xl! text-abyss-50! font-medium! m-0!">
                             Registrar transação?
                         </Dialog.Title>
-                        <Dialog.Description className="!text-abyss-400 !text-sm !m-0">
+                        <Dialog.Description className="text-abyss-400! text-sm! m-0!">
                             Deseja registrar a compra de{' '}
                             <span className="text-abyss-50 font-medium">
                                 {modalItem?.name}
@@ -427,8 +468,6 @@ export default function WishList({
         </div>
     );
 }
-
-// ── Row ──────────────────────────────────────────────────────────────────────
 
 interface WishListRowProps {
     item: WishListItem;
