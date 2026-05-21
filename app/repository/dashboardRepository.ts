@@ -1,5 +1,5 @@
 import { getDb } from '../libs/db';
-import { DashboardLineChartData, TransactionHistoryData, WishListItem } from '../libs/types';
+import { DashboardLineChartData } from '../libs/types';
 
 export type TransactionSummary = {
     total_entrada: number;
@@ -51,47 +51,6 @@ const TransactionRepository = {
             [from, to],
         );
     },
-    getAll: async (): Promise<TransactionHistoryData[]> => {
-        const db = await getDb();
-        const rows = await db.select<Omit<TransactionHistoryData, 'style'>[]>(
-            `SELECT * FROM transactions ORDER BY date DESC`
-        );
-        return rows.map(row => ({
-            ...row,
-            style: row.type === 'entrada' ? 'success'
-                 : row.type === 'saida'   ? 'error'
-                 : 'warning',
-        }));
-    },
-
-    getByInterval: async (from: string, to: string): Promise<TransactionHistoryData[]> => {
-        const db = await getDb();
-        const rows = await db.select<Omit<TransactionHistoryData, 'style'>[]>(
-            `SELECT * FROM transactions WHERE date BETWEEN $1 AND $2 ORDER BY date DESC`,
-            [from, to]
-        );
-        return rows.map(row => ({
-            ...row,
-            style: row.type === 'entrada' ? 'success'
-                 : row.type === 'saida'   ? 'error'
-                 : 'warning',
-        }));
-    },
-    getAllWishList: async (): Promise<WishListItem[]> => {
-        const db = await getDb();
-        const rows = await db.select<ItemsInterestRow[]>(
-            `SELECT * FROM items_interest ORDER BY id DESC`,
-        );
-        return rows.map(row => ({
-            id:         row.id,
-            name:       row.name,
-            cost:       row.cost,
-            isChecked:  row.is_checked === 1,
-            priority:   row.priority as WishListItem['priority'],
-            targetDate: row.target_date ?? undefined,
-        }));
-    },
-
 };
 
 export default TransactionRepository;
