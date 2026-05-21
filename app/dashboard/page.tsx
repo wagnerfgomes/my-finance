@@ -25,6 +25,8 @@ import { DashboardStatsService } from '../service/dashboardStatsService';
 import { TransactionHistoryService } from '../service/transactionHistoryService';
 import { WishListService } from '../service/wishListService';
 import { toast } from 'sonner';
+import useAuth from '../contexts/AuthContext';
+import { useRouter } from 'next/navigation';
 
 const statsNull: DashboardStats[] = [
     {
@@ -51,6 +53,9 @@ const statsNull: DashboardStats[] = [
 ];
 
 export default function Dashboard() {
+
+    const {user} = useAuth()
+    const router = useRouter()
     const [dataDashboard, setDataDashboard] = useState<{
         stats: DashboardStats[];
         dataChart: DashboardLineChartData[];
@@ -227,6 +232,12 @@ export default function Dashboard() {
         }
         loadWishList();
     }, [fetchWishList]);
+
+    useEffect(()=>{
+        if(!user){
+            router.replace("/login")
+        }
+    })
 
     return (
         <div className="flex flex-col flex-1 items-center justify-center bg-abyss-900 p-32 gap-32 text-abyss-50">
