@@ -12,15 +12,17 @@ import {
     DashboardStats,
     Interval,
     TransactionHistoryData,
+    Value,
     WishListItem,
+    valueItem,
 } from '../libs/types';
 import { Separator } from '@radix-ui/themes';
 import LineChartDasboard from '../components/lineChart';
 import TransactionHistory from '../components/transactionHistory';
 import WishList from '../components/wichlist';
-import { useEffect, useState } from 'react';
-import { TransactionSummary } from '../repository/dashboardRepository';
+import { useEffect, useState, useCallback } from 'react';
 import { DashboardStatsService } from '../service/dashboardStatsService';
+import { TransactionHistoryService } from '../service/transactionHistoryService';
 
 const statsNull: DashboardStats[] = [
     {
@@ -153,23 +155,83 @@ export default function Dashboard() {
         dataChart: DashboardLineChartData[];
     } | null>();
 
+    const [historyData, setHistoryData] = useState<TransactionHistoryData[]>([]);
+    const [historyQuantity, setHistoryQuantity] = useState<Value>('75');
+
     const [intervalDashboard, setIntervalDashboard] =
         useState<Interval>('month');
 
-    useEffect(() => {
-        async function fetchDashboardData() {
-            try {
-                const dashboardData =
-                    await DashboardStatsService.getDataDashboard(
-                        intervalDashboard,
-                    );
-                setDataDashboard(dashboardData);
-            } catch {
-                setDataDashboard({ stats: statsNull, dataChart });
-            }
+    const fetchDashboardData = useCallback(async () => {
+        try {
+            const dashboardData =
+                await DashboardStatsService.getDataDashboard(intervalDashboard);
+            setDataDashboard(dashboardData);
+        } catch {
+            setDataDashboard({ stats: statsNull, dataChart });
         }
-        fetchDashboardData();
+    }, [intervalDashboard]);
+
+    const fetchTransactionHistory = useCallback(async (quantity: Value) => {
+        try {
+            const items = await TransactionHistoryService.getTransactionByQuantity(
+                valueItem[quantity],
+            );
+            setHistoryData(items);
+        } catch {
+            setHistoryData([]);
+        }
     }, []);
+
+    async function onValueChange(interval: Interval){
+        setIntervalDashboard(interval)
+        await fetchDashboardData()
+    }
+
+    async function onHistoryQuantityChange(value: Value) {
+        setHistoryQuantity(value);
+        await fetchTransactionHistory(value);
+    }
+
+    async function onCreateTransaction(payload: {
+        amount: number;
+        date: string;
+        type: 'entrada' | 'saida' | 'poupado';
+    }) {
+        await TransactionHistoryService.createTransaction(payload);
+        await fetchTransactionHistory(historyQuantity);
+        await fetchDashboardData();
+    }
+
+    async function onEditTransaction(
+        id: number,
+        payload: {
+            amount: number;
+            date: string;
+            type: 'entrada' | 'saida' | 'poupado';
+        },
+    ) {
+        await TransactionHistoryService.editTransaction(id, payload);
+        await fetchTransactionHistory(historyQuantity);
+        await fetchDashboardData();
+    }
+
+    async function onDeleteTransaction(id: number) {
+        await TransactionHistoryService.deleteTransaction(id);
+        await fetchTransactionHistory(historyQuantity);
+        await fetchDashboardData();
+    }
+
+    useEffect(() => {
+        async function load() { await fetchDashboardData(); }
+        load();
+    }, [fetchDashboardData]);
+
+    useEffect(() => {
+        async function loadHistory() {
+            await fetchTransactionHistory(historyQuantity);
+        }
+        loadHistory();
+    }, [fetchTransactionHistory, historyQuantity]);
 
     return (
         <div className="flex flex-col flex-1 items-center justify-center bg-abyss-900 p-32 gap-32 text-abyss-50">
@@ -177,7 +239,7 @@ export default function Dashboard() {
             <Separator color="gray" size={'4'} />
             <main className="border-abyss-600 flex flex-1 w-full flex-col items-center gap-32 sm:items-start rounded-2xl ">
                 <WrapperStats
-                    onValueChange={setIntervalDashboard}
+                    onValueChange={onValueChange}
                     stats={dataDashboard ? dataDashboard.stats : statsNull}
                 />
                 {dataDashboard?.dataChart ? (
@@ -190,7 +252,13 @@ export default function Dashboard() {
                     </div>
                 )}
                 <div className="flex h-900 gap-32 w-full">
-                    {/* <TransactionHistory data={data.} /> */}
+                    <TransactionHistory
+                        data={historyData}
+                        onValueChange={onHistoryQuantityChange}
+                        onCreateTransaction={onCreateTransaction}
+                        onEditTransaction={onEditTransaction}
+                        onDeleteTransaction={onDeleteTransaction}
+                    />
                     <WishList list={list} />
                 </div>
             </main>
