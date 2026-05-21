@@ -5,8 +5,8 @@ const userService = {
         login: string,
         password: string,
     ): Promise<UserReturnLogin | null> => {
-        const user = userRepository.login(login, password);
-        return user;
+        const users = await userRepository.login(login, password);
+        return users[0] ?? null;
     },
 };
 
