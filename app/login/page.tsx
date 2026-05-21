@@ -43,7 +43,7 @@ export default function Login() {
             );
 
             if (!result) {
-                toast.error(`O usuário ${credentials.login} não existe`);
+                toast.error('Login ou senha invalidos');
                 return;
             }
             const user = {
