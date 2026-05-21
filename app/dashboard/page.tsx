@@ -23,6 +23,8 @@ import WishList from '../components/wichlist';
 import { useEffect, useState, useCallback } from 'react';
 import { DashboardStatsService } from '../service/dashboardStatsService';
 import { TransactionHistoryService } from '../service/transactionHistoryService';
+import { WishListService } from '../service/wishListService';
+import { toast } from 'sonner';
 
 const statsNull: DashboardStats[] = [
     {
@@ -48,107 +50,6 @@ const statsNull: DashboardStats[] = [
     },
 ];
 
-const dataChart: DashboardLineChartData[] = [
-    {
-        id: 1,
-        date: '2025-02-01',
-        entrada: 500,
-        gastos: 100,
-        poupado: 20,
-    },
-    {
-        id: 2,
-        date: '2025-02-02',
-        entrada: 450,
-        gastos: 150,
-        poupado: 25,
-    },
-    {
-        id: 3,
-        date: '2025-02-03',
-        entrada: 600,
-        gastos: 200,
-        poupado: 35,
-    },
-    {
-        id: 4,
-        date: '2025-02-04',
-        entrada: 350,
-        gastos: 120,
-        poupado: 18,
-    },
-    {
-        id: 5,
-        date: '2025-02-05',
-        entrada: 700,
-        gastos: 250,
-        poupado: 50,
-    },
-    {
-        id: 6,
-        date: '2025-02-06',
-        entrada: 400,
-        gastos: 180,
-        poupado: 22,
-    },
-    {
-        id: 7,
-        date: '2025-02-07',
-        entrada: 550,
-        gastos: 220,
-        poupado: 40,
-    },
-];
-
-const list: WishListItem[] = [
-    {
-        id: 1,
-        name: 'MacBook Pro M3',
-        cost: 15000,
-        isChecked: false,
-        priority: 'alta',
-        targetDate: '2025-06-01',
-    },
-    {
-        id: 2,
-        name: 'Teclado Mecânico Keychron',
-        cost: 800,
-        isChecked: false,
-        priority: 'media',
-        targetDate: '2025-04-15',
-    },
-    {
-        id: 3,
-        name: 'Monitor LG 27"',
-        cost: 2500,
-        isChecked: true,
-        priority: 'alta',
-    },
-    {
-        id: 4,
-        name: 'Cadeira Gamer',
-        cost: 1800,
-        isChecked: false,
-        priority: 'baixa',
-        targetDate: '2025-08-01',
-    },
-    {
-        id: 5,
-        name: 'Headset Sony WH-1000XM5',
-        cost: 1200,
-        isChecked: true,
-        priority: 'media',
-    },
-    {
-        id: 6,
-        name: 'iPad Pro',
-        cost: 9000,
-        isChecked: false,
-        priority: 'baixa',
-        targetDate: '2025-12-01',
-    },
-];
-
 export default function Dashboard() {
     const [dataDashboard, setDataDashboard] = useState<{
         stats: DashboardStats[];
@@ -157,6 +58,7 @@ export default function Dashboard() {
 
     const [historyData, setHistoryData] = useState<TransactionHistoryData[]>([]);
     const [historyQuantity, setHistoryQuantity] = useState<Value>('75');
+    const [wishListData, setWishListData] = useState<WishListItem[]>([]);
 
     const [intervalDashboard, setIntervalDashboard] =
         useState<Interval>('month');
@@ -167,7 +69,7 @@ export default function Dashboard() {
                 await DashboardStatsService.getDataDashboard(intervalDashboard);
             setDataDashboard(dashboardData);
         } catch {
-            setDataDashboard({ stats: statsNull, dataChart });
+            setDataDashboard(null);
         }
     }, [intervalDashboard]);
 
@@ -179,6 +81,15 @@ export default function Dashboard() {
             setHistoryData(items);
         } catch {
             setHistoryData([]);
+        }
+    }, []);
+
+    const fetchWishList = useCallback(async () => {
+        try {
+            const items = await WishListService.list();
+            setWishListData(items);
+        } catch {
+            setWishListData([]);
         }
     }, []);
 
@@ -197,9 +108,70 @@ export default function Dashboard() {
         date: string;
         type: 'entrada' | 'saida' | 'poupado';
     }) {
-        await TransactionHistoryService.createTransaction(payload);
-        await fetchTransactionHistory(historyQuantity);
-        await fetchDashboardData();
+        try {
+            await TransactionHistoryService.createTransaction(payload);
+            await fetchTransactionHistory(historyQuantity);
+            await fetchDashboardData();
+        } catch (error) {
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : 'Nao foi possivel salvar a transacao',
+            );
+        }
+    }
+
+    async function onAddItem(payload: Omit<WishListItem, 'id'>) {
+        try {
+            await WishListService.create(payload);
+            await fetchWishList();
+        } catch (error) {
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : 'Nao foi possivel adicionar o item',
+            );
+        }
+    }
+
+    async function onEditItem(item: WishListItem) {
+        const { id, ...payload } = item;
+        try {
+            await WishListService.edit(id, payload);
+            await fetchWishList();
+        } catch (error) {
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : 'Nao foi possivel atualizar o item',
+            );
+        }
+    }
+
+    async function onDeleteItem(id: number) {
+        try {
+            await WishListService.delete(id);
+            await fetchWishList();
+        } catch (error) {
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : 'Nao foi possivel excluir o item',
+            );
+        }
+    }
+
+    async function onToggleCheckedItem(id: number, change: boolean) {
+        try {
+            await WishListService.toggleChecked(id, change);
+            await fetchWishList();
+        } catch (error) {
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : 'Nao foi possivel atualizar o item',
+            );
+        }
     }
 
     async function onEditTransaction(
@@ -210,15 +182,31 @@ export default function Dashboard() {
             type: 'entrada' | 'saida' | 'poupado';
         },
     ) {
-        await TransactionHistoryService.editTransaction(id, payload);
-        await fetchTransactionHistory(historyQuantity);
-        await fetchDashboardData();
+        try {
+            await TransactionHistoryService.editTransaction(id, payload);
+            await fetchTransactionHistory(historyQuantity);
+            await fetchDashboardData();
+        } catch (error) {
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : 'Nao foi possivel atualizar a transacao',
+            );
+        }
     }
 
     async function onDeleteTransaction(id: number) {
-        await TransactionHistoryService.deleteTransaction(id);
-        await fetchTransactionHistory(historyQuantity);
-        await fetchDashboardData();
+        try {
+            await TransactionHistoryService.deleteTransaction(id);
+            await fetchTransactionHistory(historyQuantity);
+            await fetchDashboardData();
+        } catch (error) {
+            toast.error(
+                error instanceof Error
+                    ? error.message
+                    : 'Nao foi possivel excluir a transacao',
+            );
+        }
     }
 
     useEffect(() => {
@@ -232,6 +220,13 @@ export default function Dashboard() {
         }
         loadHistory();
     }, [fetchTransactionHistory, historyQuantity]);
+
+    useEffect(() => {
+        async function loadWishList() {
+            await fetchWishList();
+        }
+        loadWishList();
+    }, [fetchWishList]);
 
     return (
         <div className="flex flex-col flex-1 items-center justify-center bg-abyss-900 p-32 gap-32 text-abyss-50">
@@ -259,7 +254,30 @@ export default function Dashboard() {
                         onEditTransaction={onEditTransaction}
                         onDeleteTransaction={onDeleteTransaction}
                     />
-                    <WishList list={list} />
+                    <WishList
+                        list={wishListData}
+                        onAddTransaction={async transaction => {
+                            try {
+                                await TransactionHistoryService.createTransaction({
+                                    amount: transaction.amount,
+                                    date: transaction.date,
+                                    type: transaction.type,
+                                });
+                                await fetchTransactionHistory(historyQuantity);
+                                await fetchDashboardData();
+                            } catch (error) {
+                                toast.error(
+                                    error instanceof Error
+                                        ? error.message
+                                        : 'Nao foi possivel registrar a transacao',
+                                );
+                            }
+                        }}
+                        onToggleCheckedItem={onToggleCheckedItem}
+                        onAddItem={onAddItem}
+                        onEditItem={onEditItem}
+                        onDeleteItem={onDeleteItem}
+                    />
                 </div>
             </main>
         </div>
