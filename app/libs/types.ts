@@ -78,6 +78,12 @@ export type TransactionHistoryData = {
     style: Status;
 };
 
+export type TransactionCreateInput = {
+    amount: number;
+    date: string;
+    type: 'entrada' | 'saida' | 'poupado';
+};
+
 export type WishListItem = {
     id: number;
     name: string;
