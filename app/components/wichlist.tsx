@@ -42,6 +42,7 @@ export default function WishList({
     onAddItem,
 }: WishListProps) {
     const [modalItem, setModalItem] = useState<WishListItem | null>(null);
+    const [deleteItem, setDeleteItem] = useState<WishListItem | null>(null);
     const [addOpen, setAddOpen] = useState(false);
     const [form, setForm] = useState(emptyForm);
     const [editItem, setEditItem] = useState<WishListItem | null>(null);
@@ -70,6 +71,16 @@ export default function WishList({
         if (!modalItem) return;
         onToggleCheckedItem?.(modalItem.id, true);
         setModalItem(null);
+    }
+
+    function handleRequestDelete(item: WishListItem) {
+        setDeleteItem(item);
+    }
+
+    function handleConfirmDelete() {
+        if (!deleteItem) return;
+        onDeleteItem?.(deleteItem.id);
+        setDeleteItem(null);
     }
 
     function handleOpenEdit(item: WishListItem) {
@@ -261,7 +272,7 @@ export default function WishList({
                                     key={item.id}
                                     item={item}
                                     onCheck={() => handleCheckItem(item)}
-                                    onDelete={() => onDeleteItem?.(item.id)}
+                                    onDelete={() => handleRequestDelete(item)}
                                     onEdit={() => handleOpenEdit(item)}
                                 />
                             ))}
@@ -291,7 +302,7 @@ export default function WishList({
                                     key={item.id}
                                     item={item}
                                     onCheck={() => {}}
-                                    onDelete={() => onDeleteItem?.(item.id)}
+                                    onDelete={() => handleRequestDelete(item)}
                                     onEdit={() => handleOpenEdit(item)}
                                 />
                             ))}
@@ -461,6 +472,37 @@ export default function WishList({
                             variant="solid"
                             onClick={handleConfirmTransaction}>
                             Sim, registrar
+                        </Button>
+                    </div>
+                </Dialog.Content>
+            </Dialog.Root>
+
+            <Dialog.Root
+                open={!!deleteItem}
+                onOpenChange={open => {
+                    if (!open) setDeleteItem(null);
+                }}>
+                <Dialog.Content className="bg-abyss-900! border! border-abyss-700! rounded-2xl p-32! flex flex-col gap-12 max-w-100 w-full">
+                    <div className="flex flex-col gap-4">
+                        <Dialog.Title className="text-xl! text-abyss-50! font-medium! m-0!">
+                            Excluir item?
+                        </Dialog.Title>
+                        <Dialog.Description className="text-abyss-400! text-sm! m-0!">
+                            Tem certeza que deseja remover{' '}
+                            <span className="text-abyss-50 font-medium">
+                                {deleteItem?.name}
+                            </span>{' '}
+                            da sua lista?
+                        </Dialog.Description>
+                    </div>
+                    <div className="flex gap-12 justify-end pt-16 border-t border-abyss-700">
+                        <Dialog.Close>
+                            <Button variant="ghost" color="gray">
+                                Cancelar
+                            </Button>
+                        </Dialog.Close>
+                        <Button variant="solid" onClick={handleConfirmDelete}>
+                            Excluir
                         </Button>
                     </div>
                 </Dialog.Content>
