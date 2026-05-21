@@ -10,6 +10,12 @@ pub fn run() {
             sql: include_str!("../migrations/0001_create_models.sql"),
             kind: MigrationKind::Up
         },
+        Migration{
+            version: 2,
+            description:"cria o admin",
+            sql: include_str!("../migrations/002_create_adimin.sql"),
+            kind: MigrationKind::Up
+        },
     ];
 
     tauri::Builder::default()
