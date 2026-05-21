@@ -20,7 +20,7 @@ export default function Login() {
     const [isVisible, setIsVisible] = useState<boolean>(false);
     const [formError, setFormError] = useState<$ZodIssue[] | null>(null);
     const { setLogin } = useAuth();
-    const router = useRouter()
+    const router = useRouter();
 
     async function formHandler(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -51,9 +51,8 @@ export default function Login() {
                 id: result.id,
             };
             setLogin(user);
-            toast.success('login realizado!!')
-            router.replace("/dashboard")
-
+            toast.success('login realizado!!');
+            router.replace('/dashboard');
         } catch (error) {
             console.error(error);
         }
@@ -85,11 +84,9 @@ export default function Login() {
                         />
                         <p className="text-red-500 ">
                             {formError
-                                ? `${
-                                      formError.find(item => {
-                                          return item.path[0] === 'login';
-                                      })?.message
-                                  }ㅤ`
+                                ? formError.find(item => {
+                                      return item.path[0] === 'login';
+                                  })?.message
                                 : 'ㅤ'}
                         </p>
                     </div>
